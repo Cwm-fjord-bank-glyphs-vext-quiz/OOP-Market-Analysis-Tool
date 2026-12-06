@@ -56,8 +56,30 @@ public class Formatter {
         }
     }
 
-    public static void CompareTickers(
-            ArrayList<String> stocks) {
+    public static String formatAI(String stock) {
+
+        ArrayList<PriceRecord> data = ReadFile.read(stock,ReadFile.getEarliestDate(stock), ReadFile.getLatestDate(stock));
+        StringBuilder prompt = new StringBuilder();
+
+        prompt.append("Analyze the following stock:\n\n");
+
+        prompt.append("Ticker: ").append(stock).append("\n");
+
+        prompt.append(String.format("Period Return: %.2f%%\n", Calculations.percentChange(data)));
+
+        prompt.append(String.format("Average Price: %.2f\n", Calculations.averageClose(data)));
+
+        prompt.append(String.format("Highest Price: %.2f\n", Calculations.highestClose(data)));
+
+        prompt.append(String.format("Lowest Price: %.2f\n", Calculations.lowestClose(data)));
+
+        prompt.append(String.format("Average Volume: %.0f\n", Calculations.averageTradingVolume(data)));
+
+        prompt.append("\nProvide:\n" + "1. A brief summary of performance\n" + "2. Strengths and weaknesses\n" + "3. Notable trends\n" + "4. A simple investment outlook\n 5. Return Output in a Similar Formating \n  6. Reference the data passed in your analysis");
+
+        return prompt.toString();
+    }
+    public static void CompareTickers(ArrayList<String> stocks) {
 
         if (stocks.size() < 2) {
 
