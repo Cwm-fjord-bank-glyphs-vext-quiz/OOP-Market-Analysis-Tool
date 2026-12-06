@@ -272,3 +272,5 @@ Milestone 2: Responsible for the updating READ.md and creating new UML Class Dia
 Milestone 1: Responsible for development of Main.java, ReadFile.java, and cleanUp.java, created README.md and contributed to the final testing before commitment. 
 
 Milestone 2: Responsible for creating Validation.java, Filter.java and Watchlist.java. Lastly assisted in reworking files to improve cohesion and coupling.
+
+Milestone 3: Responsible for creating AI.java, reworking Formatter.java and Main.java in order to implement AI Analysis using Grock's API.
