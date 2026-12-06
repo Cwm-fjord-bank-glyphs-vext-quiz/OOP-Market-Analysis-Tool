@@ -1,3 +1,4 @@
+import java.io.OutputStream;
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -13,7 +14,7 @@ public class Main {
 
         while (running) {
 
-            System.out.println("Menu Options: \n 1. Search Historical Data \n 2. Add Stock to Watchlist \n 3. Remove Stock from Watchlist \n 4. Display all Stocks in Watchlist \n 5. Compare Stocks \n 6.Filter Stocks \n 0. Exit Program");
+            System.out.println("Menu Options: \n 1. Search Historical Data \n 2. Add Stock to Watchlist \n 3. Remove Stock from Watchlist \n 4. Display all Stocks in Watchlist \n 5. Compare Stocks \n 6.Filter Stocks \n 7. AI Stock Analyst \n 0. Exit Program");
 
             int choice = Validation.getValidInt(scanner);
 
@@ -121,6 +122,21 @@ public class Main {
                 } else {
                     System.out.println("Error: Invalid selection.");
                 }
+            }else if(choice == 7){
+
+                String ticker = Validation.getValidTicker(scanner);
+
+                try {
+
+                    String result = AI.Analyze(ticker);
+
+                    System.out.println(result);
+
+                } catch (Exception e) {
+
+                    System.out.println("AI analysis failed: " + e.getMessage());
+                }
+
             } else if (choice == 0) {
                 System.out.println("Exiting Program....");
 
