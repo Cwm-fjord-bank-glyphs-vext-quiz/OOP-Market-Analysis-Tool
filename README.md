@@ -216,6 +216,25 @@ displayFilteredData()
 
 ---
 
+## AI
+
+Sends stock related prompt to Groq LLM and returns the model's text reply
+
+## Responsibilities
+
+- Prompt framer
+- Parses responses
+- Holds API key
+- Requests proper construction
+- Owns specific API details
+
+## Methods
+
+```java
+Analyze()
+extractContent()
+```
+
 # Features Implemented
 
 ## Historical Stock Analysis
@@ -258,15 +277,16 @@ displayFilteredData()
 
 ---
 
+
 ## Diagram
-<img width="360" height="378" alt="image" src="https://github.com/user-attachments/assets/105db74f-7b8e-4e6e-ba8d-9ef5cf0d4c0f" />
+<img width="555" height="484" alt="image" src="https://github.com/user-attachments/assets/ea323a61-5f4a-4c13-bc11-462ca8de9d46" />
 
 
 ## Development Efforts
 ### Sandra
 Milestone 1: Responsible for development of calculations.java, and Formatter.java, created the UML diagram. Furthermore, contributed to debugging and testing, and assisted with implementing error handling. 
 
-Milestone 2: Responsible for the updating READ.md and creating new UML Class Diagram
+Milestone 2 & 3: Responsible for the updating READ.md and creating new UML Class Diagram
 
 ### Francisco
 Milestone 1: Responsible for development of Main.java, ReadFile.java, and cleanUp.java, created README.md and contributed to the final testing before commitment. 
