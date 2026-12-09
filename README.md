@@ -1,49 +1,119 @@
 # OOP-Market-Analysis-Tool
-## Description on how to use project
-The project analyzes the stock market data collected in CSV files. The program outputs various metrics, relevant to the date range selected.
 
-Based on the Market Data folder attached, pick any of the ticker names on the files. Input the ticker name following the same syntax as on the file. Then specify a date range using the dates in the file, make sure to follow a YYYY-MM-DD format. The program is design to check for a correct date format, the existence of the data, confirmation of validity of data user input, that the start date is before the end date. Filter.java removes CleanUp.java as it captures and narrows data down based upon user input to produce a desired output. Validation.java prevents program crashing by attempting to make user correct an invalid input. Watchlist.java creates different file to capture all the data user inputs for their stock watchlist.
+A menu-driven Java application built using Object-Oriented Programming (OOP) principles to analyze historical stock market data stored in CSV files, compare tickers, manage a personal watchlist, filter datasets, and generate AI-powered stock insights via the Groq API.
 
-Finally, the Market Assistant will output the different metrics. These include highest closing price, lowest closing price, average closing price, average closing price, percentage change over selected period, average trading volume, best trading day (% increase), worst trading day (% decrease). It produces a high coupling by splitting different function up to their designated file to ensure code organization and clarity.
+---
 
+## Table of Contents
+- [Overview & How to Use](#overview--how-to-use)
+- [Setup & Requirements](#setup--requirements)
+- [Running the Application](#running-the-application)
+- [Example Output](#example-output)
+- [Project Structure](#project-structure)
+- [Features Implemented](#features-implemented)
+- [UML Class Diagram](#uml-class-diagram)
+- [Development Efforts](#development-efforts)
 
-## Example output: 
-![image](https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool/blob/main/Screenshot%202026-10-14%20115611.png)
-![image](https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool/blob/main/Screenshot%202026-11-25%20221206.png)
-![image](https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool/blob/main/Screenshot%202026-11-25%20221244.png)
-![image](https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool/blob/main/Screenshot%202026-11-25%20221312.png)
+---
 
-## Project Structure:
-## Main.java
+## Overview & How to Use
+The **OOP Market Analysis Tool** processes historical stock market CSV files and computes key financial and statistical metrics across a user-selected date range.
 
+1. **Select a Stock Ticker:** Pick any available stock ticker from the Market Data folder and enter it using the exact filename syntax (e.g., `AAPL`).
+2. **Choose a Date Range:** Enter a start date and an end date in `YYYY-MM-DD` format using dates within the file's available range.
+3. **Automatic Input & Data Validation:**
+   - **`Validation.java`** verifies numeric types, ticker syntax, and `YYYY-MM-DD` date formatting, prompting the user to re-enter invalid inputs instead of crashing.
+   - **`ReadFile.java`** confirms data availability and verifies that the start date precedes the end date.
+   - **`Filter.java`** narrows datasets based on user-defined thresholds (such as minimum closing price or trading volume), superseding the earlier `CleanUp.java` implementation.
+   - **`Watchlist.java`** manages and persists the user's personal stock watchlist.
+   - **`AI.java`** sends summarized historical stock metrics to Groq's LLM API and displays a structured performance analysis.
+4. **Review Results:** The Market Assistant outputs key metrics including highest closing price, lowest closing price, average closing price, percentage return over the period, average trading volume, best trading day (% increase), and worst trading day (% decrease).
+
+Splitting responsibilities across dedicated classes promotes modularity, readability, **high cohesion**, and **low coupling**.
+
+---
+
+## Setup & Requirements
+- **Java Development Kit (JDK):** JDK 17 or higher (uses Java text blocks and `java.net.http.HttpClient`).
+- **Market Data Folder:** Ensure the stock CSV files are placed in the project's Market Data directory with filenames matching each ticker symbol (e.g., `AAPL.csv`).
+- **Groq API Key (Required for Option 7 – AI Stock Analyst):**
+  Set an environment variable named `GROQ_API_KEY` with your Groq API key before running the program:
+  - **macOS / Linux:**
+    ```bash
+    export GROQ_API_KEY="your_api_key_here"
+    ```
+  - **Windows (PowerShell):**
+    ```powershell
+    $env:GROQ_API_KEY="your_api_key_here"
+    ```
+  - **IntelliJ IDEA:** Open **Run > Edit Configurations...**, select your `Main` configuration, add `GROQ_API_KEY` under **Environment variables**, paste your key, and click **Apply**.
+
+---
+
+## Running the Application
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool.git
+   cd OOP-Market-Analysis-Tool
+   ```
+2. Compile the Java source files:
+   ```bash
+   javac -d out src/*.java
+   ```
+3. Run the application:
+   ```bash
+   java -cp out Main
+   ```
+4. Follow the interactive menu options:
+   ```text
+   Menu Options:
+    1. Search Historical Data
+    2. Add Stock to Watchlist
+    3. Remove Stock from Watchlist
+    4. Display all Stocks in Watchlist
+    5. Compare Stocks
+    6. Filter Stocks
+    7. AI Stock Analyst
+    0. Exit Program
+   ```
+
+---
+
+## Example Output
+![Historical Data Search Output](https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool/blob/main/Screenshot%202026-10-14%20115611.png)
+![Watchlist Management Output](https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool/blob/main/Screenshot%202026-11-25%20221206.png)
+![Stock Comparison Output](https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool/blob/main/Screenshot%202026-11-25%20221244.png)
+![Filtered Stocks Output](https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool/blob/main/Screenshot%202026-11-25%20221312.png)
+
+---
+
+## Project Structure
+
+### `Main.java`
 Acts as the entry point of the application and manages the menu-driven user interface.
 
-### Responsibilities
-
+**Responsibilities:**
 - Display menu options
 - Process user selections
 - Coordinate communication between classes
 - Manage program execution flow
 - Handle application startup and shutdown
-- Maintain the application loop
+- Maintain the main application loop
 
 ---
 
-## PriceRecord.java
-
+### `PriceRecord.java`
 Represents a single trading day of stock market data.
 
-### Attributes
+**Attributes:**
+- `date` — Trading date (`YYYY-MM-DD`)
+- `open` — Opening price
+- `high` — Intraday high price
+- `low` — Intraday low price
+- `close` — Closing price
+- `volume` — Trading volume
 
-- Date
-- Opening Price
-- High Price
-- Low Price
-- Closing Price
-- Trading Volume
-
-### Methods
-
+**Methods:**
 ```java
 getDate()
 getOpen()
@@ -52,24 +122,20 @@ getLow()
 getClose()
 getVolume()
 ```
+
 ---
 
-## ReadFile.java
+### `ReadFile.java`
+Responsible for reading stock market CSV files and converting each row into `PriceRecord` objects.
 
-Responsible for reading stock market CSV files and converting each record into PriceRecord objects.
+**Responsibilities:**
+- Open stock CSV data files
+- Parse CSV records into structured objects
+- Retrieve historical records for a given date range
+- Validate whether a ticker file exists
+- Determine the earliest and latest available dates for a stock
 
-### Responsibilities
-
-- Open stock data files
-- Parse CSV records
-- Create PriceRecord objects
-- Retrieve historical records
-- Filter records by date range
-- Validate ticker symbols
-- Determine earliest and latest available dates
-
-### Methods
-
+**Methods:**
 ```java
 read()
 tickerExists()
@@ -79,20 +145,15 @@ getLatestDate()
 
 ---
 
-## Validation.java
+### `Validation.java`
+Provides reusable input validation methods used throughout the application to prevent runtime crashes.
 
-Provides reusable validation methods used throughout the application.
+**Responsibilities:**
+- Validate integer, double, and long user inputs
+- Validate ticker symbols against available files
+- Validate `YYYY-MM-DD` date formatting and chronological order
 
-### Responsibilities
-
-- Validate integer input
-- Validate double input
-- Validate long input
-- Validate ticker symbols
-- Validate date formatting
-
-### Methods
-
+**Methods:**
 ```java
 getValidTicker()
 getValidInt()
@@ -103,20 +164,17 @@ validDate()
 
 ---
 
-## Watchlist.java
+### `Watchlist.java`
+Manages the user's personal watchlist and persistent watchlist storage.
 
-Manages the user's personal watchlist.
-
-### Responsibilities
-
+**Responsibilities:**
 - Add stocks to the watchlist
 - Remove stocks from the watchlist
-- Check if a stock exists
+- Check if a stock is already in the watchlist
 - Check if the watchlist is empty
-- Display watchlist contents
+- Retrieve and persist watchlist contents
 
-### Methods
-
+**Methods:**
 ```java
 addStock()
 removeStock()
@@ -127,18 +185,15 @@ getStocks()
 
 ---
 
-## Filter.java
+### `Filter.java`
+Provides methods for filtering collections of `PriceRecord` objects based on user-defined criteria.
 
-Provides methods for filtering collections of stock market records.
+**Responsibilities:**
+- Filter stock records by minimum closing price
+- Filter stock records by minimum trading volume
+- Return filtered collections for reporting and analysis
 
-### Responsibilities
-
-- Filter by minimum closing price
-- Filter by minimum trading volume
-- Return filtered collections for analysis
-
-### Methods
-
+**Methods:**
 ```java
 filterByPrice()
 filterByVolume()
@@ -146,23 +201,20 @@ filterByVolume()
 
 ---
 
-## Calculations.java
+### `Calculations.java`
+Performs all statistical analysis and financial performance calculations on collections of `PriceRecord` objects.
 
-Performs all statistical analysis and performance calculations.
-
-### Responsibilities
-
+**Responsibilities:**
 - Calculate highest closing price
 - Calculate lowest closing price
 - Calculate average closing price
-- Calculate latest available closing price
-- Calculate overall return
+- Retrieve latest available closing price
+- Calculate overall percentage return across a period
 - Calculate average trading volume
-- Calculate largest daily increase
-- Calculate largest daily decrease
+- Identify the largest single-day percentage increase (best trading day)
+- Identify the largest single-day percentage decrease (worst trading day)
 
-### Methods
-
+**Methods:**
 ```java
 highestClose()
 lowestClose()
@@ -174,123 +226,93 @@ percentageIncrease()
 percentageDecrease()
 ```
 
-### Example Calculations
-
-- Highest Closing Price
-- Lowest Closing Price
-- Average Closing Price
-- Period Return
-- Latest Available Price
-- Average Trading Volume
-- Best Trading Day
-- Worst Trading Day
-
 ---
 
-## Formatter.java
+### `Formatter.java`
+Handles all console output formatting, report presentation, and AI prompt construction.
 
-Handles all user output and presentation of information.
+**Responsibilities:**
+- Format and display historical stock analysis reports
+- Format and display multi-stock comparison tables
+- Format and display watchlist contents
+- Format and display filtered market datasets
+- Construct structured prompts for the AI Stock Analyst
 
-### Responsibilities
-
-- Display stock analysis
-- Display stock comparisons
-- Display watchlists
-- Display filtered datasets
-- Format console output
-
-### Methods
-
+**Methods:**
 ```java
 DisplayWatchList()
 CompareTickers()
 displayFilteredData()
+formatAI()
 ```
-
-### Features
-
-- Historical stock analysis reports
-- Watchlist reports
-- Stock comparison tables
-- Filtered market data tables
 
 ---
 
-## AI
+### `AI.java`
+Connects to the Groq LLM API over HTTPS to generate an automated qualitative analysis of a stock's historical metrics.
 
-Sends stock related prompt to Groq LLM and returns the model's text reply
+**Responsibilities:**
+- Retrieve `GROQ_API_KEY` from system environment variables
+- Escape prompt strings and construct the JSON request payload
+- Send an HTTPS `POST` request to `https://api.groq.com/openai/v1/chat/completions`
+- Parse the JSON response and extract the assistant's formatted text reply
 
-## Responsibilities
-
-- Prompt framer
-- Parses responses
-- Holds API key
-- Requests proper construction
-- Owns specific API details
-
-## Methods
-
+**Methods:**
 ```java
 Analyze()
 extractContent()
 ```
 
-# Features Implemented
+---
 
-## Historical Stock Analysis
+## Features Implemented
 
+### Historical Stock Analysis
 - Highest Closing Price
 - Lowest Closing Price
 - Average Closing Price
 - Percentage Return
 - Average Trading Volume
-- Best Trading Day
-- Worst Trading Day
+- Best Trading Day (% Increase)
+- Worst Trading Day (% Decrease)
 
-## Watchlist Management
+### Watchlist Management
+- Add Stocks to Watchlist
+- Remove Stocks from Watchlist
+- View Saved Watchlist
 
-- Add Stocks
-- Remove Stocks
-- View Watchlist
+### Stock Comparison
+- Side-by-side comparison of Period Return, Average Price, Highest Price, Lowest Price, and Average Volume
 
-## Stock Comparison
-
-- Period Return
-- Average Price
-- Highest Price
-- Lowest Price
-- Average Volume
-
-## Filtering
-
-- Filter by Price
-- Filter by Trading Volume
+### Data Filtering
+- Filter by Minimum Closing Price
+- Filter by Minimum Trading Volume
 - Filter by Date Range
 
-## Input Validation
+### AI Stock Analyst
+- Summarizes full historical stock metrics into a structured prompt
+- Queries Groq's LLM API (`openai/gpt-oss-20b`) to return a brief performance summary, strengths and weaknesses, notable trends, and a simple investment outlook
 
-- Ticker Validation
-- Date Validation
-- Integer Validation
-- Double Validation
-- Long Validation
+### Input Validation
+- Ticker Symbol Validation
+- Date Format & Range Validation (`YYYY-MM-DD`)
+- Integer, Double, and Long Input Validation
 
 ---
 
+## UML Class Diagram
+<img width="555" height="484" alt="UML Class Diagram" src="https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool/blob/main/Screenshot%202026-11-25%20221312.png" />
 
-## Diagram
-<img width="555" height="484" alt="image" src="https://github.com/user-attachments/assets/ea323a61-5f4a-4c13-bc11-462ca8de9d46" />
 
+---
 
 ## Development Efforts
-### Sandra
-Milestone 1: Responsible for development of calculations.java, and Formatter.java, created the UML diagram. Furthermore, contributed to debugging and testing, and assisted with implementing error handling. 
 
-Milestone 2 & 3: Responsible for the updating READ.md and creating new UML Class Diagram
+### Sandra
+- **Milestone 1:** Developed `Calculations.java` and `Formatter.java`, created the initial UML diagram, assisted with error handling, and contributed to debugging and testing.
+- **Milestones 2 & 3:** Updated `README.md` and created the updated UML Class Diagram reflecting newly added classes and relationships.
 
 ### Francisco
-Milestone 1: Responsible for development of Main.java, ReadFile.java, and cleanUp.java, created README.md and contributed to the final testing before commitment. 
-
-Milestone 2: Responsible for creating Validation.java, Filter.java and Watchlist.java. Lastly assisted in reworking files to improve cohesion and coupling.
-
-Milestone 3: Responsible for creating AI.java, reworking Formatter.java and Main.java in order to implement AI Analysis using Grock's API.
+- **Milestone 1:** Developed `Main.java`, `ReadFile.java`, and `CleanUp.java`, created the initial `README.md`, and contributed to final integration testing.
+- **Milestone 2:** Developed `Validation.java`, `Filter.java`, and `Watchlist.java`, and refactored classes to improve cohesion and reduce coupling.
+- **Milestone 3:** Created `AI.java` and updated `Formatter.java` and `Main.java` to integrate AI-driven stock analysis using Groq's API.
