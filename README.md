@@ -301,7 +301,8 @@ extractContent()
 ---
 
 ## UML Class Diagram
-<img width="555" height="484" alt="UML Class Diagram" src="https://github.com/Cwm-fjord-bank-glyphs-vext-quiz/OOP-Market-Analysis-Tool/blob/main/Screenshot%202026-11-25%20221312.png" />
+<img width="555" height="484" alt="image" src="https://github.com/user-attachments/assets/ea323a61-5f4a-4c13-bc11-462ca8de9d46" />
+
 
 
 ---
